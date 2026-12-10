@@ -1,0 +1,14 @@
+{
+  "repository": "VeryMath/AI4Math-MathTool",
+  "ref": "main",
+  "skills": {
+    "SKILL.md": ".",
+    "skills/math-glossary/SKILL.md": "skills/math-glossary",
+    "skills/matlab-runner/SKILL.md": "skills/matlab-runner"
+  },
+  "dependencies": {},
+  "readmes": [
+    "README.md",
+    "README.zh-CN.md"
+  ]
+}

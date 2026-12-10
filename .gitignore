@@ -23,3 +23,5 @@ glossary_backup_*.json
 # Local MATLAB runner artifacts.
 skills/matlab-runner/examples/*.asv
 skills/matlab-runner/examples/damped_sine*.png
+
+.verification/

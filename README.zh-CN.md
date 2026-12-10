@@ -5,6 +5,10 @@
 AI4Math-MathTool 是 VeryMath 用于承载独立数学工具和轻量 coding-agent
 适配器的仓库。每个 package 都提供明确的工作流、来源记录和可独立验证的行为。
 
+## 更新记录
+
+- **2026-12-10** — 增加基于 Git Tree SHA 的 Skill 版本检查、本地修改保护、科研任务版本记录及持续集成验证。
+
 ## 已纳入工具
 
 | 工具 | 用途 | 状态 |
@@ -40,3 +44,8 @@ python3 -m unittest discover -s skills/matlab-runner/tests -v
 依赖与材料边界见 [THIRD_PARTY.md](THIRD_PARTY.md)，安全说明见
 [SECURITY.md](SECURITY.md)，创建远端、运行 CI 与发布版本的步骤见
 [PUBLISHING.md](PUBLISHING.md)。
+
+
+## Skill 版本维护
+
+保留完整 Git 仓库及原有链接安装方式。使用 Python 3.10+ 和 Git 运行 `scripts/check_skill_version.py`，传入 `--skill` 指定的绝对 SKILL.md 路径和 `--task-dir` 指定的任务记录目录（位于安装仓库之外）。检查仅获取 Git 对象，更新须经用户批准；任务期间固定版本。无 Git 历史的独立副本无法确认来源版本。修改 Skill 时在各根 README 增加日期和一句说明，CI 检查覆盖情况及更新记录。
