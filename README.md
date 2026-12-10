@@ -6,6 +6,10 @@ AI4Math-MathTool is the VeryMath repository for standalone mathematical tools
 and lightweight coding-agent adapters. Each package provides an explicit
 workflow, provenance, and independently testable behavior.
 
+## Changelog
+
+- **2026-12-10** — Add Git Tree SHA version checks, local-change protection, task version records, and CI validation for Skills.
+
 ## Included tools
 
 | Tool | Purpose | Status |
@@ -43,3 +47,8 @@ It is not included in the historical `v0.1.0` release.
 See [THIRD_PARTY.md](THIRD_PARTY.md) for dependency and material boundaries,
 [SECURITY.md](SECURITY.md) for safe operation, and
 [PUBLISHING.md](PUBLISHING.md) for the remote publication procedure.
+
+
+## Skill Version Maintenance
+
+Keep the full Git checkout and existing linked installation. Run `scripts/check_skill_version.py` with Python 3.10+ and Git, passing `--skill` with the absolute SKILL.md path and `--task-dir` with a task record directory outside the installed repository. Checks only fetch Git objects; updates require approval and the selected version remains fixed during a task. Copies without Git history cannot establish a source version. Add one dated changelog sentence to every root README when changing Skills; CI verifies coverage and changelog entries.

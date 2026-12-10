@@ -3,6 +3,15 @@ name: math-glossary
 description: "术语库构建与管理 skill。当用户需要从专业词汇文献（PDF/Excel/TXT/JSON/CSV/YAML/MDX/扫描件）中提取、构建、维护双语术语库时使用。触发场景：用户说'建术语库'、'整理数学词汇'、'从词典提取术语'、'术语库'、'glossary'、'词汇表'、'翻译术语管理'，或翻译 agent 需要查询/更新术语库时。学科无关的通用框架，数学是第一个应用场景。"
 ---
 
+
+## Skill Version Check
+
+Before using this Skill for a research task, resolve this SKILL.md to its actual source file (follow installation symlinks). The shared checker is `../../scripts/check_skill_version.py` relative to this file's directory. Run it with Python 3.10+ and Git; use one absolute task-record directory outside the installed repository for the entire research task:
+
+    python "<absolute checker path>" --skill "<absolute SKILL.md path>" --task-dir "<absolute task record directory>"
+
+If `pinned=true`, use that version and keep it unchanged; repeat this check when reloading the Skill. For `update_available`, `different_version`, `local_ahead`, `stale`, or `locally_modified`, briefly show the upstream status and available change summary, then ask whether to keep the current version or update. Never overwrite local modifications or automatically update. After the user chooses the version, rerun with `--pin` and the same task directory. An approved update must be checked again from the updated checkout before pinning. For `unknown`, report the reason; if a local Git snapshot is available and the user chooses to proceed, pin it without claiming it is current. If the checker or Git checkout is unavailable, report that version verification is unavailable. On `task_version_changed`, stop using the changed Skill for the current task. Never delete or replace an existing task record to bypass this check.
+
 # 数学术语库构建与管理
 
 从专业词汇资源中构建结构化的双语术语库，支持构建、维护、查询、导出。框架本身是学科无关的，数学是第一个应用场景。
