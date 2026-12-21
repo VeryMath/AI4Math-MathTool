@@ -10,6 +10,10 @@ licenses:
 
 | Dependency | Declared range | Purpose | Upstream license |
 | --- | --- | --- | --- |
+| SymPy | 1.13 to below 2 | Symbolic expressions | BSD |
+| antlr4-python3-runtime | 4.11.x | SymPy LaTeX parser | BSD |
+| latex2mathml | 3.77 to below 4 | Presentation MathML | MIT |
+| Pybtex | 0.25 to below 0.27 | BibTeX reader | MIT |
 | [Flask](https://github.com/pallets/flask) | `>=3.0,<4` | Optional local Web UI | BSD-3-Clause |
 | [openpyxl](https://foss.heptapod.net/openpyxl/openpyxl) | `>=3.1,<4` | Excel import and export | MIT/Expat |
 | [PyYAML](https://github.com/yaml/pyyaml) | `>=6,<7` | YAML import | MIT |

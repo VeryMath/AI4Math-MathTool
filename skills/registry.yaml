@@ -1,6 +1,22 @@
 schema_version: 1
 repository: AI4Math-MathTool
 skills:
+  - id: math-formula-converter
+    path: skills/math-formula-converter
+    summary: Convert mathematical expressions and inspect symbolic round trips.
+    state: review-candidate
+    publication: local
+    release: unreleased
+    repository: https://github.com/VeryMath/AI4Math-MathTool
+    blockers: []
+  - id: math-reference-manager
+    path: skills/math-reference-manager
+    summary: Check BibTeX references and identify duplicate citations.
+    state: review-candidate
+    publication: local
+    release: unreleased
+    repository: https://github.com/VeryMath/AI4Math-MathTool
+    blockers: []
   - id: math-glossary
     path: skills/math-glossary
     summary: Build and maintain bilingual mathematical glossaries.

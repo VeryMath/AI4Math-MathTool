@@ -7,12 +7,16 @@ AI4Math-MathTool 是 VeryMath 用于承载独立数学工具和轻量 coding-age
 
 ## 更新记录
 
+- **2026-12-21** — 新增公式转换和 BibTeX 核查工具，供评审使用。
+
 - **2026-12-10** — 增加统一的 Skill 版本检查规范，基于 Git Tree SHA 检查更新，保护本地修改并记录科研任务版本，提供 CI 验证。
 
 ## 已纳入工具
 
 | 工具 | 用途 | 状态 |
 | --- | --- | --- |
+| [math-formula-converter](skills/math-formula-converter/README.zh-CN.md) | 转换 LaTeX、SymPy、MathML 公式 | 待评审 |
+| [math-reference-manager](skills/math-reference-manager/README.zh-CN.md) | 核查引用键和重复文献 | 待评审 |
 | [`math-glossary`](skills/math-glossary/) | 构建、审阅、备份、导入、导出和维护双语数学术语库 | 已按 MIT 许可发布 [`v0.1.0`](https://github.com/VeryMath/AI4Math-MathTool/releases/tag/v0.1.0) |
 | [`matlab-runner`](skills/matlab-runner/) | 把明确的 MATLAB 任务路由到已配置的 MATLAB MCP Server，并记录执行、测试和数值验证证据 | Review Candidate，尚未发布 Release |
 
@@ -20,6 +24,8 @@ AI4Math-MathTool 是 VeryMath 用于承载独立数学工具和轻量 coding-age
 元数据，不作为代码仓库的职责边界。
 
 ## 验证
+
+保留完整 Git 仓库，将选定的包目录链接到 Agent 的技能目录。按包内 requirements.txt 在独立环境安装依赖，从对应的包目录运行示例。
 
 ```bash
 python3 -m unittest discover -s tests -v

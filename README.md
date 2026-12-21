@@ -8,12 +8,16 @@ workflow, provenance, and independently testable behavior.
 
 ## Changelog
 
+- **2026-12-21** — Add formula conversion and BibTeX auditing tools for review.
+
 - **2026-12-10** — Add a host-independent Skill Version Check Protocol with Git Tree SHA update checks, local-change protection, research task version records, and CI validation.
 
 ## Included tools
 
 | Tool | Purpose | Status |
 | --- | --- | --- |
+| [math-formula-converter](skills/math-formula-converter/README.md) | Convert LaTeX, SymPy and MathML expressions | In review |
+| [math-reference-manager](skills/math-reference-manager/README.md) | Audit citation keys and duplicate records | In review |
 | [`math-glossary`](skills/math-glossary/) | Build, review, back up, import, export, and maintain bilingual mathematical glossaries | Released in [`v0.1.0`](https://github.com/VeryMath/AI4Math-MathTool/releases/tag/v0.1.0) under the MIT License |
 | [`matlab-runner`](skills/matlab-runner/) | Route explicit MATLAB tasks through an available MATLAB MCP server with execution, testing, and numerical-validation evidence | Review candidate; unreleased |
 
@@ -22,6 +26,8 @@ record, and tests. Course origin is recorded as metadata; it does not determine
 repository boundaries.
 
 ## Validation
+
+Keep the checkout intact and link only the chosen package directory into your agent's skill directory. Install the dependencies from its requirements.txt in a dedicated environment. The examples run from their own package directories.
 
 ```bash
 python3 -m unittest discover -s tests -v

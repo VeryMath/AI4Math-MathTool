@@ -1,6 +1,6 @@
 ---
 name: ai4math-math-tool
-description: "Route requests to standalone AI4Math mathematical tools. Use when a user asks to build or maintain a bilingual mathematical glossary, manage mathematical terminology, or select an available MathTool package."
+description: Route formula conversion, BibTeX audits, glossary maintenance and MATLAB execution to standalone mathematical tools.
 ---
 
 
@@ -18,6 +18,8 @@ Route each request to the narrowest matching package:
 
 | Request | Package |
 | --- | --- |
+| Convert LaTeX, SymPy and MathML formulas | [math-formula-converter](skills/math-formula-converter/SKILL.md) |
+| Check BibTeX keys and duplicate records | [math-reference-manager](skills/math-reference-manager/SKILL.md) |
 | Build, update, query, back up, import, export, or review a bilingual mathematical glossary | `skills/math-glossary/SKILL.md` |
 | Explicitly use MATLAB, operate on `.m` files, or obtain MATLAB-specific execution, test, toolbox, license, or numerical-validation evidence | `skills/matlab-runner/SKILL.md` |
 

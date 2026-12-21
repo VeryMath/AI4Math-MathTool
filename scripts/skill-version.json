@@ -3,6 +3,8 @@
   "ref": "main",
   "skills": {
     "SKILL.md": ".",
+    "skills/math-formula-converter/SKILL.md": "skills/math-formula-converter",
+    "skills/math-reference-manager/SKILL.md": "skills/math-reference-manager",
     "skills/math-glossary/SKILL.md": "skills/math-glossary",
     "skills/matlab-runner/SKILL.md": "skills/matlab-runner"
   },
