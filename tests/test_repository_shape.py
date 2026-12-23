@@ -20,6 +20,12 @@ def provenance_digests(skills_root: Path) -> set[str]:
         provenance = yaml.safe_load(
             provenance_path.read_text(encoding="utf-8")
         )
+        if provenance.get("origin") == "repository-native":
+            if "submission" in provenance or provenance_path.parent.name not in {
+                "math-formula-converter", "math-reference-manager"
+            }:
+                raise AssertionError(f"Unexpected native package in {provenance_path}")
+            continue
         digest = provenance.get("submission", {}).get("sha256")
         if not isinstance(digest, str) or not re.fullmatch(
             r"[0-9a-f]{64}", digest
