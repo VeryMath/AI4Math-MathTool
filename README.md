@@ -7,6 +7,7 @@ and lightweight coding-agent adapters. Each package provides an explicit
 workflow, provenance, and independently testable behavior.
 
 ## Changelog
+- **2026-12-27** — Run each trial in a disposable checkout of the verified revision and keep cached task sources read-only.
 - **2026-12-27** — Add bilingual task discovery, individual preview versions, dependency-aware change reports and offline checks. See the [task catalog](scripts/skill-catalog.json) and [method versions](scripts/skill-version.json).
 
 - **2026-12-21** — Add formula conversion and BibTeX auditing tools for review.

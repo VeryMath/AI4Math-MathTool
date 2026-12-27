@@ -31,8 +31,10 @@ python3 "$VM" start --project "$PROJECT" --task limits
 python3 "$VM" status --project "$PROJECT" --task limits
 ```
 
-Read the commands and code before choosing `--run-declared`. Read-only checkouts provide file
-separation only. Commands run with your normal account privileges. Check network, private data,
+Read the commands and code before choosing `--run-declared`. Each command receives a fresh writable
+checkout of the verified commit. Temporary results are discarded after measuring the output and
+checking that tracked files are unchanged. The shared cache stays read-only. Commands run with
+your normal account privileges. Check network, private data,
 model access and compute costs separately. The manager does not install method dependencies.
 Missing trials stay visible and require `--accept-unverified`. Protocol changes, unknown or
 mathematical impact, removals, moves and incompatible versions require review and `--ack-impact`.

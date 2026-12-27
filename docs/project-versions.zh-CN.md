@@ -16,6 +16,8 @@ python3 "$VM" plan --project "$PROJECT" --repo "$READING" --skill research-prime
 
 ## 试用与采用
 
+每条命令都在经核对的同一提交上创建独立的可写副本。结束时核对提交和已跟踪文件，保留输出摘要、耗时及指定数值，清理本次试用的目录。共享版本目录始终只读。研究产物请在自己的课题目录中另行保存。
+
 ```bash
 python3 "$VM" stage --project "$PROJECT" --plan "$PLAN" --repo "$READING"
 python3 "$VM" test --project "$PROJECT" --plan "$PLAN" --run-declared

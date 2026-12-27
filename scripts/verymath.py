@@ -14,6 +14,7 @@ import re
 import shlex
 import subprocess
 import sys
+import tempfile
 import time
 
 from packaging.version import Version
@@ -259,10 +260,23 @@ def measurements(raw, metrics):
 def run_case(cache, package, argv, timeout, metrics):
     root = cache_dir(cache, package)
     verify_store(root, package)
-    start = time.monotonic()
-    result = subprocess.run(argv, cwd=root, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
-                            timeout=timeout, capture_output=True, check=False)
-    seconds = time.monotonic() - start
+    # 单独签出同一提交，允许测试在自己的目录中生成文件，保留只读版本。
+    with tempfile.TemporaryDirectory(dir=cache, prefix="trial-") as folder:
+        directory = Path(folder)
+        checker.git(directory, "init", "-q")
+        checker.git(directory, "fetch", "-q", "--depth=1", "--no-tags", "--no-recurse-submodules",
+                    str(root), package["commit"], timeout=180)
+        checker.git(directory, "switch", "--detach", package["commit"])
+        verify_store(directory, package)
+        work = directory / ".verification"
+        work.mkdir(exist_ok=True)
+        env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", TMPDIR=str(work), TEMP=str(work), TMP=str(work))
+        start = time.monotonic()
+        result = subprocess.run(argv, cwd=directory, env=env, timeout=timeout, capture_output=True, check=False)
+        seconds = time.monotonic() - start
+        if checker.resolve_commit(directory, "HEAD") != package["commit"]:
+            raise ValueError("Trial changed the selected revision")
+        checker.git(directory, "diff", "--exit-code", "--quiet", "HEAD", "--")
     report = result.stdout + result.stderr
     if result.returncode or ("unittest" in argv and (
             b"Ran 0 tests" in report or b"OK (skipped=" in report)):
