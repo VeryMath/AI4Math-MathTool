@@ -1,0 +1,19 @@
+name: Project versions
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r scripts/requirements-versions.txt -r skills/math-reference-manager/requirements.txt
+      - run: python -B scripts/test_project_versions.py -v
