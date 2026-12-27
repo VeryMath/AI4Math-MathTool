@@ -1,6 +1,13 @@
 {
   "repository": "VeryMath/AI4Math-MathTool",
   "ref": "main",
+  "schema_version": 2,
+  "packages": {
+    "skills/math-formula-converter":{"id":"math-formula-converter","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Register formula conversion checks.","checks":["python -m unittest discover -s tests -p test_formula_and_references.py"]},
+    "skills/math-glossary":{"id":"math-glossary","version":"0.1.1-preview.1","channel":"preview","result_impact":"none","change":"Introduce package metadata. Check terminology against the original sources.","checks":[]},
+    "skills/math-reference-manager":{"id":"math-reference-manager","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Register BibTeX reference checks.","checks":["python -m unittest discover -s tests -p test_formula_and_references.py"]},
+    "skills/matlab-runner":{"id":"matlab-runner","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","change":"Register the MATLAB adapter and its integration tests.","checks":["python -m unittest discover -s tests -p test_matlab_runner_integration.py"]}
+  },
   "skills": {
     "SKILL.md": ".",
     "skills/math-formula-converter/SKILL.md": "skills/math-formula-converter",

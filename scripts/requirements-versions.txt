@@ -1,0 +1,2 @@
+filelock>=3.13,<5
+packaging>=23
